@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arborist Prime LLC — Safe Tree Removal & Trimming | Licensed & Insured</title>
+    <meta name="description" content="Professional tree removal, trimming & emergency storm damage cleanup. ISA Certified Arborists. Licensed, Bonded & Insured. Free estimates. Call now!">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#F0FDF4',
+                            100: '#DCFCE7',
+                            200: '#BBF7D0',
+                            300: '#86EFAC',
+                            400: '#4ADE80',
+                            500: '#2D6A4F',
+                            600: '#1B6B3A',
+                            700: '#1B4332',
+                            800: '#143728',
+                            900: '#0D2818',
+                            950: '#081C12',
+                        },
+                        anthracite: {
+                            50: '#F6F6F6',
+                            100: '#E7E7E7',
+                            200: '#D1D1D1',
+                            300: '#B0B0B0',
+                            400: '#888888',
+                            500: '#6D6D6D',
+                            600: '#5D5D5D',
+                            700: '#4F4F4F',
+                            800: '#3D3D3D',
+                            900: '#1C1C1C',
+                            950: '#111111',
+                        },
+                        cta: {
+                            DEFAULT: '#F97316',
+                            hover: '#EA580C',
+                            light: '#FED7AA',
+                            dark: '#C2410C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        html { scroll-behavior: smooth; }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(13,40,24,0.92) 0%, rgba(27,67,50,0.85) 40%, rgba(27,67,50,0.6) 100%);
+        }
+        .cta-glow { box-shadow: 0 0 20px rgba(249,115,22,0.4), 0 4px 15px rgba(249,115,22,0.3); }
+        .cta-glow:hover { box-shadow: 0 0 30px rgba(249,115,22,0.5), 0 6px 20px rgba(249,115,22,0.4); }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .badge-shine { position: relative; overflow: hidden; }
+        .badge-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
+            animation: shine 4s ease-in-out infinite;
+        }
+        @keyframes shine {
+            0%, 100% { transform: translateX(-100%) rotate(0deg); }
+            50% { transform: translateX(100%) rotate(0deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid #F97316;
+            animation: pulse-ring 1.5s ease-out infinite;
+        }
+        .chat-window { 
+            transform: scale(0.9) translateY(20px); 
+            opacity: 0; 
+            pointer-events: none; 
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1); 
+        }
+        .chat-window.active { 
+            transform: scale(1) translateY(0); 
+            opacity: 1; 
+            pointer-events: all; 
+        }
+        .star { color: #FBBF24; }
+        .calendar-day { transition: all 0.15s ease; }
+        .calendar-day:hover:not(.disabled):not(.selected) { background: #DCFCE7; }
+        .calendar-day.selected { background: #1B4332; color: white; }
+        .calendar-day.disabled { opacity: 0.3; cursor: not-allowed; }
+        .calendar-day.today { border: 2px solid #2D6A4F; }
+        .time-slot { transition: all 0.15s ease; }
+        .time-slot:hover:not(.disabled):not(.selected) { border-color: #2D6A4F; background: #F0FDF4; }
+        .time-slot.selected { background: #1B4332; color: white; border-color: #1B4332; }
+        .time-slot.disabled { opacity: 0.3; cursor: not-allowed; }
+        .nav-scrolled { 
+            background: rgba(255,255,255,0.97) !important; 
+            box-shadow: 0 1px 20px rgba(0,0,0,0.08); 
+            backdrop-filter: blur(20px);
+        }
+        .mobile-menu { 
+            transform: translateX(100%); 
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); 
+        }
+        .mobile-menu.open { transform: translateX(0); }
+        .testimonial-card { transition: all 0.5s ease; }
+        input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(45,106,79,0.15); border-color: #2D6A4F; }
+        .service-icon-bg { 
+            background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+        }
+        @keyframes count-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .stat-anim { animation: count-up 0.6s ease-out forwards; }
+    </style>
+</head>
+<body class="font-sans bg-white text-anthracite-900">
+
+    <!-- ============ TOP BAR ============ -->
+    <div class="bg-forest-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-400"></i>
+            Licensed, Bonded & Insured — $2M Liability Coverage
+            <span class="hidden sm:inline text-forest-300">|</span>
+            <span class="hidden sm:inline">Free Estimates • 24/7 Emergency Service</span>
+        </span>
+    </div>
+
+    <!-- ============ HEADER / NAV ============ -->
+    <header id="mainNav" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-10 h-10 bg-forest-700 rounded-lg flex items-center justify-center">
+                        <i data-lucide="tree-pine" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="text-lg font-bold text-forest-800 tracking-tight block">Arborist Prime</span>
+                        <span class="text-[10px] font-semibold text-anthracite-400 uppercase tracking-widest">LLC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-anthracite-600 hover:text-forest-700 transition-colors">Services</a>
+                    <a href="#why-us" class="text-sm font-medium text-anthracite-600 hover:text-forest-700 transition-colors">Why Us</a>
+                    <a href="#booking" class="text-sm font-medium text-anthracite-600 hover:text-forest-700 transition-colors">Book Online</a>
+                    <a href="#reviews" class="text-sm font-medium text-anthracite-600 hover:text-forest-700 transition-colors">Reviews</a>
+                    <a href="#contact" class="text-sm font-medium text-anthracite-600 hover:text-forest-700 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="tel:+15551234567" class="inline-flex items-center gap-2 text-sm font-semibold text-forest-800 hover:text-forest-600 transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        (555) 123-4567
+                    </a>
+                    <a href="#booking" class="inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 cta-glow">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        Free Estimate
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-6 h-6 text-anthracite-800"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-80 max-w-full bg-white shadow-2xl z-[60] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-lg font-bold text-forest-800">Menu</span>
+                    <button id="mobileMenuClose" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Close menu">
+                        <i data-lucide="x" class="w-6 h-6 text-anthracite-600"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-1 mb-8">
+                    <a href="#services" class="mobile-nav-link px-4 py-3 rounded-lg text-base font-medium text-anthracite-700 hover:bg-forest-50 hover:text-forest-700 transition-colors">Services</a>
+                    <a href="#why-us" class="mobile-nav-link px-4 py-3 rounded-lg text-base font-medium text-anthracite-700 hover:bg-forest-50 hover:text-forest-700 transition-colors">Why Choose Us</a>
+                    <a href="#booking" class="mobile-nav-link px-4 py-3 rounded-lg text-base font-medium text-anthracite-700 hover:bg-forest-50 hover:text-forest-700 transition-colors">Book Online</a>
+                    <a href="#reviews" class="mobile-nav-link px-4 py-3 rounded-lg text-base font-medium text-anthracite-700 hover:bg-forest-50 hover:text-forest-700 transition-colors">Reviews</a>
+                    <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-lg text-base font-medium text-anthracite-700 hover:bg-forest-50 hover:text-forest-700 transition-colors">Contact</a>
+                </nav>
+                <div class="border-t border-gray-100 pt-6 space-y-3">
+                    <a href="tel:+15551234567" class="flex items-center justify-center gap-2 w-full bg-forest-700 hover:bg-forest-800 text-white font-semibold py-3.5 rounded-lg transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                        Call (555) 123-4567
+                    </a>
+                    <a href="#booking" class="mobile-nav-link flex items-center justify-center gap-2 w-full bg-cta hover:bg-cta-hover text-white font-semibold py-3.5 rounded-lg transition-colors cta-glow">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        Get Free Estimate
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div id="mobileOverlay" class="fixed inset-0 bg-black/40 z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="relative min-h-[90vh] lg:min-h-[85vh] flex items-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://picsum.photos/seed/arborist-hero-pro/1920/1080.jpg" alt="Professional arborists performing tree work" class="w-full h-full object-cover" loading="eager">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Floating accent shapes -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-forest-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-cta/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="max-w-3xl">
+                <!-- Emergency badge -->
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cta opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cta"></span>
+                    </span>
+                    <span class="text-xs font-semibold text-white/90 uppercase tracking-wider">24/7 Emergency Storm Damage</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.05] tracking-tight mb-6">
+                    Safe, Professional
+                    <span class="text-cta"> Tree Removal</span>
+                    & Trimming You Can Trust
+                </h1>
+
+                <p class="text-lg sm:text-xl text-white/80 leading-relaxed mb-8 max-w-2xl">
+                    ISA Certified Arborists protecting your property with expert tree care. 
+                    <strong class="text-white">Free on-site estimates</strong>, upfront pricing, and 
+                    100% satisfaction guaranteed — serving the greater metro area since 2015.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                    <a href="tel:+15551234567" class="group inline-flex items-center justify-center gap-3 bg-cta hover:bg-cta-hover text-white text-lg font-bold px-8 py-4 rounded-xl transition-all duration-200 cta-glow">
+                        <i data-lucide="phone" class="w-5 h-5 group-hover:animate-bounce"></i>
+                        Call Now: (555) 123-4567
+                    </a>
+                    <a href="#booking" class="group inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white text-lg font-semibold px-8 py-4 rounded-xl transition-all duration-200">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        Schedule Online
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Quick stats -->
+                <div class="flex flex-wrap gap-6 sm:gap-10 text-white/70">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0"></i>
+                        <span class="text-sm font-medium">2,500+ Trees Serviced</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0"></i>
+                        <span class="text-sm font-medium">5-Star Rated on Google</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0"></i>
+                        <span class="text-sm font-medium">Same-Day Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 float-anim hidden lg:block">
+            <div class="w-8 h-12 border-2 border-white/30 rounded-full flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-white/60 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TRUST BADGES ============ -->
+    <section class="bg-anthracite-50 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-4 items-center">
+                <!-- ISA Certified -->
+                <div class="badge-shine flex flex-col items-center gap-2 bg-white rounded-xl px-4 py-5 shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 bg-forest-50 rounded-full flex items-center justify-center">
+                        <i data-lucide="award" class="w-6 h-6 text-forest-600"></i>
+                    </div>
+                    <span class="text-xs font-bold text-anthracite-800 text-center leading-tight">ISA Certified<br>Arborist</span>
+                </div>
+                <!-- TCIA -->
+                <div class="badge-shine flex flex-col items-center gap-2 bg-white rounded-xl px-4 py-5 shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 bg-forest-50 rounded-full flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-forest-600"></i>
+                    </div>
+                    <span class="text-xs font-bold text-anthracite-800 text-center leading-tight">TCIA<br>Member</span>
+                </div>
+                <!-- Fully Insured -->
+                <div class="badge-shine flex flex-col items-center gap-2 bg-white rounded-xl px-4 py-5 shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 bg-cta-light rounded-full flex items-center justify-center">
+                        <i data-lucide="shield" class="w-6 h-6 text-cta-dark"></i>
+                    </div>
+                    <span class="text-xs font-bold text-anthracite-800 text-center leading-tight">Fully Insured<br>$2M Coverage</span>
+                </div>
+                <!-- Google 5 Stars -->
+                <div class="badge-shine flex flex-col items-center gap-2 bg-white rounded-xl px-4 py-5 shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 bg-forest-50 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="#4285F4"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    </div>
+                    <div class="text-center">
+                        <div class="flex gap-0.5 justify-center">
+                            <i data-lucide="star" class="w-3 h-3 star fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 star fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 star fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 star fill-current"></i>
+                            <i data-lucide="star" class="w-3 h-3 star fill-current"></i>
+                        </div>
+                        <span class="text-[10px] font-semibold text-anthracite-500">4.9/5 Google</span>
+                    </div>
+                </div>
+                <!-- HomeAdvisor -->
+                <div class="badge-shine flex flex-col items-center gap-2 bg-white rounded-xl px-4 py-5 shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 bg-forest-50 rounded-full flex items-center justify-center">
+                        <i data-lucide="home" class="w-6 h-6 text-forest-600"></i>
+                    </div>
+                    <span class="text-xs font-bold text-anthracite-800 text-center leading-tight">HomeAdvisor<br>Elite Service</span>
+                </div>
+                <!-- OSHA -->
+                <div class="badge-shine flex flex-col items-center gap-2 bg-white rounded-xl px-4 py-5 shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 bg-cta-light rounded-full flex items-center justify-center">
+                        <i data-lucide="hard-hat" class="w-6 h-6 text-cta-dark"></i>
+                    </div>
+                    <span class="text-xs font-bold text-anthracite-800 text-center leading-tight">OSHA<br>Compliant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-cta bg-cta-light px-4 py-1.5 rounded-full mb-4">Our Services</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-anthracite-900 tracking-tight mb-4">
+                    Expert Tree Care for Every Need
+                </h2>
+                <p class="text-lg text-anthracite-500 leading-relaxed">
+                    From routine trimming to complex removals, our certified team handles it all with precision and care.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Tree Removal -->
+                <div class="card-hover group bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 hover:border-forest-200">
+                    <div class="service-icon-bg w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-forest-100 transition-colors">
+                        <i data-lucide="tree-pine" class="w-7 h-7 text-forest-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-anthracite-900 mb-2">Tree Removal</h3>
+                    <p class="text-sm text-anthracite-500 leading-relaxed mb-4">
+                        Safe, efficient removal of hazardous, dead, or unwanted trees — even in tight spaces near your home.
+                    </p>
+                    <a href="#booking" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-500 transition-colors group/link">
+                        Get Quote
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Tree Trimming -->
+                <div class="card-hover group bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 hover:border-forest-200">
+                    <div class="service-icon-bg w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-forest-100 transition-colors">
+                        <i data-lucide="scissors" class="w-7 h-7 text-forest-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-anthracite-900 mb-2">Trimming & Pruning</h3>
+                    <p class="text-sm text-anthracite-500 leading-relaxed mb-4">
+                        Expert pruning to improve tree health, enhance curb appeal, and keep branches away from power lines.
+                    </p>
+                    <a href="#booking" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-500 transition-colors group/link">
+                        Get Quote
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Stump Grinding -->
+                <div class="card-hover group bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 hover:border-forest-200">
+                    <div class="service-icon-bg w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-forest-100 transition-colors">
+                        <i data-lucide="circle-dot" class="w-7 h-7 text-forest-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-anthracite-900 mb-2">Stump Grinding</h3>
+                    <p class="text-sm text-anthracite-500 leading-relaxed mb-4">
+                        Complete stump removal below ground level. Restore your yard's appearance and prevent tripping hazards.
+                    </p>
+                    <a href="#booking" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-500 transition-colors group/link">
+                        Get Quote
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Emergency -->
+                <div class="card-hover group bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 hover:border-cta/30 relative overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-cta text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">24/7</div>
+                    <div class="service-icon-bg w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-cta-light transition-colors">
+                        <i data-lucide="zap" class="w-7 h-7 text-cta-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-anthracite-900 mb-2">Storm Damage</h3>
+                    <p class="text-sm text-anthracite-500 leading-relaxed mb-4">
+                        Rapid emergency response for fallen trees, broken limbs, and storm debris. We're here when you need us most.
+                    </p>
+                    <a href="tel:+15551234567" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cta hover:text-cta-dark transition-colors group/link">
+                        Call Now
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section id="why-us" class="py-16 lg:py-24 bg-forest-950 relative overflow-hidden">
+        <!-- Background texture -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+        </div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-forest-700/20 rounded-full blur-[120px]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Left: Image -->
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://picsum.photos/seed/tree-work-safe/700/500.jpg" alt="Arborist team performing safe tree removal" class="w-full h-auto object-cover aspect-[7/5]">
+                    </div>
+                    <!-- Floating stat card -->
+                    <div class="absolute -bottom-6 -right-4 sm:right-6 bg-white rounded-xl shadow-xl p-4 sm:p-5 border border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-forest-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-6 h-6 text-forest-700"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-anthracite-900">9+</div>
+                                <div class="text-xs font-medium text-anthracite-500">Years of Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-cta bg-cta/10 px-4 py-1.5 rounded-full mb-4">Why Choose Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                        The Trusted Name in Professional Tree Care
+                    </h2>
+                    <p class="text-lg text-forest-200/80 leading-relaxed mb-8">
+                        We combine industry-leading expertise with honest, transparent service. No surprises — just exceptional results.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-forest-700/50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="leaf" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-white mb-1">Eco-Friendly Disposal</h4>
+                                <p class="text-sm text-forest-200/70 leading-relaxed">We recycle 100% of tree debris into mulch. Sustainable practices that protect our environment.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-forest-700/50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="cog" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-white mb-1">Advanced Equipment</h4>
+                                <p class="text-sm text-forest-200/70 leading-relaxed">State-of-the-art bucket trucks, cranes, and stump grinders for efficient, damage-free work.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-forest-700/50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="receipt" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-white mb-1">Upfront Pricing</h4>
+                                <p class="text-sm text-forest-200/70 leading-relaxed">Detailed written estimates before we start. No hidden fees, no surprises — ever.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-forest-700/50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="badge-check" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-white mb-1">Certified Experts</h4>
+                                <p class="text-sm text-forest-200/70 leading-relaxed">ISA Certified Arborists on every crew. Proper training means safer, better tree care.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOOKING SECTION ============ -->
+    <section id="booking" class="py-16 lg:py-24 bg-anthracite-50 relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-forest-200/30 rounded-full blur-[100px]"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-cta bg-cta-light px-4 py-1.5 rounded-full mb-4">Book Online</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-anthracite-900 tracking-tight mb-4">
+                    Schedule Your Free On-Site Estimate
+                </h2>
+                <p class="text-lg text-anthracite-500 leading-relaxed">
+                    Pick your service, choose a time, and we'll come to you. No obligation, no pressure.
+                </p>
+            </div>
+
+            <!-- Booking Widget -->
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+                    <!-- Step indicators -->
+                    <div class="bg-forest-900 px-6 py-4 flex items-center justify-between">
+                        <div id="stepIndicators" class="flex items-center gap-2">
+                            <div class="step-ind flex items-center gap-2" data-step="1">
+                                <span class="w-7 h-7 rounded-full bg-cta text-white text-xs font-bold flex items-center justify-center">1</span>
+                                <span class="text-sm font-medium text-white hidden sm:inline">Service</span>
+                            </div>
+                            <div class="w-8 h-px bg-forest-600"></div>
+                            <div class="step-ind flex items-center gap-2" data-step="2">
+                                <span class="w-7 h-7 rounded-full bg-forest-700 text-forest-300 text-xs font-bold flex items-center justify-center">2</span>
+                                <span class="text-sm font-medium text-forest-300 hidden sm:inline">Date & Time</span>
+                            </div>
+                            <div class="w-8 h-px bg-forest-600"></div>
+                            <div class="step-ind flex items-center gap-2" data-step="3">
+                                <span class="w-7 h-7 rounded-full bg-forest-700 text-forest-300 text-xs font-bold flex items-center justify-center">3</span>
+                                <span class="text-sm font-medium text-forest-300 hidden sm:inline">Contact</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-forest-400 font-medium">Free • No Obligation</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 lg:p-10">
+                        <!-- Step 1: Service Selection -->
+                        <div id="bookingStep1" class="booking-step">
+                            <h3 class="text-xl font-bold text-anthracite-900 mb-2">What service do you need?</h3>
+                            <p class="text-sm text-anthracite-500 mb-6">Select one service for your free estimate.</p>
+                            <div class="grid sm:grid-cols-2 gap-4" id="serviceOptions">
+                                <label class="service-option cursor-pointer border-2 border-gray-200 rounded-xl p-5 flex items-start gap-4 hover:border-forest-300 transition-all has-[:checked]:border-forest-600 has-[:checked]:bg-forest-50">
+                                    <input type="radio" name="service" value="removal" class="mt-1 w-4 h-4 text-forest-600 border-gray-300 focus:ring-forest-500" required>
+                                    <div>
+                                        <div class="font-bold text-anthracite-900">Tree Removal</div>
+                                        <div class="text-sm text-anthracite-500 mt-0.5">Complete safe removal of any tree</div>
+                                    </div>
+                                </label>
+                                <label class="service-option cursor-pointer border-2 border-gray-200 rounded-xl p-5 flex items-start gap-4 hover:border-forest-300 transition-all has-[:checked]:border-forest-600 has-[:checked]:bg-forest-50">
+                                    <input type="radio" name="service" value="trimming" class="mt-1 w-4 h-4 text-forest-600 border-gray-300 focus:ring-forest-500">
+                                    <div>
+                                        <div class="font-bold text-anthracite-900">Trimming & Pruning</div>
+                                        <div class="text-sm text-anthracite-500 mt-0.5">Shape, thin, and maintain trees</div>
+                                    </div>
+                                </label>
+                                <label class="service-option cursor-pointer border-2 border-gray-200 rounded-xl p-5 flex items-start gap-4 hover:border-forest-300 transition-all has-[:checked]:border-forest-600 has-[:checked]:bg-forest-50">
+                                    <input type="radio" name="service" value="stump" class="mt-1 w-4 h-4 text-forest-600 border-gray-300 focus:ring-forest-500">
+                                    <div>
+                                        <div class="font-bold text-anthracite-900">Stump Grinding</div>
+                                        <div class="text-sm text-anthracite-500 mt-0.5">Remove stumps below ground level</div>
+                                    </div>
+                                </label>
+                                <label class="service-option cursor-pointer border-2 border-gray-200 rounded-xl p-5 flex items-start gap-4 hover:border-forest-300 transition-all has-[:checked]:border-forest-600 has-[:checked]:bg-forest-50">
+                                    <input type="radio" name="service" value="emergency" class="mt-1 w-4 h-4 text-forest-600 border-gray-300 focus:ring-forest-500">
+                                    <div>
+                                        <div class="font-bold text-anthracite-900">Emergency / Storm</div>
+                                        <div class="text-sm text-anthracite-500 mt-0.5">Urgent tree damage cleanup</div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div id="step1Error" class="hidden mt-4 text-sm text-red-600 font-medium flex items-center gap-1.5">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                Please select a service to continue.
+                            </div>
+                            <div class="mt-8 flex justify-end">
+                                <button onclick="goToStep(2)" class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
+                                    Next: Pick Date & Time
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Date & Time -->
+                        <div id="bookingStep2" class="booking-step hidden">
+                            <h3 class="text-xl font-bold text-anthracite-900 mb-2">When works best for you?</h3>
+                            <p class="text-sm text-anthracite-500 mb-6">Choose a date and time for your free on-site inspection.</p>
+                            
+                            <div class="grid lg:grid-cols-2 gap-8">
+                                <!-- Calendar -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <button onclick="changeMonth(-1)" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                            <i data-lucide="chevron-left" class="w-5 h-5 text-anthracite-600"></i>
+                                        </button>
+                                        <span id="calendarMonth" class="text-base font-bold text-anthracite-900"></span>
+                                        <button onclick="changeMonth(1)" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                            <i data-lucide="chevron-right" class="w-5 h-5 text-anthracite-600"></i>
+                                        </button>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1 mb-2">
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">Su</div>
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">Mo</div>
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">Tu</div>
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">We</div>
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">Th</div>
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">Fr</div>
+                                        <div class="text-center text-xs font-semibold text-anthracite-400 py-2">Sa</div>
+                                    </div>
+                                    <div id="calendarDays" class="grid grid-cols-7 gap-1"></div>
+                                </div>
+
+                                <!-- Time Slots -->
+                                <div>
+                                    <h4 class="text-sm font-bold text-anthracite-900 mb-3">Available Time Slots</h4>
+                                    <div id="timeSlots" class="grid grid-cols-2 gap-2">
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '8:00 AM')">8:00 AM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '9:00 AM')">9:00 AM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '10:00 AM')">10:00 AM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '11:00 AM')">11:00 AM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '1:00 PM')">1:00 PM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '2:00 PM')">2:00 PM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700" onclick="selectTime(this, '3:00 PM')">3:00 PM</button>
+                                        <button class="time-slot border-2 border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-anthracite-700 disabled" disabled>4:00 PM</button>
+                                    </div>
+                                    <p class="text-xs text-anthracite-400 mt-3 flex items-center gap-1.5">
+                                        <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                                        Grayed-out slots are already booked.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div id="step2Error" class="hidden mt-4 text-sm text-red-600 font-medium flex items-center gap-1.5">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                Please select both a date and time slot.
+                            </div>
+                            <div class="mt-8 flex justify-between">
+                                <button onclick="goToStep(1)" class="inline-flex items-center gap-2 text-sm font-semibold text-anthracite-600 hover:text-anthracite-800 transition-colors">
+                                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                    Back
+                                </button>
+                                <button onclick="goToStep(3)" class="inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
+                                    Next: Your Info
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Contact Info -->
+                        <div id="bookingStep3" class="booking-step hidden">
+                            <h3 class="text-xl font-bold text-anthracite-900 mb-2">Almost done! How can we reach you?</h3>
+                            <p class="text-sm text-anthracite-500 mb-6">We'll confirm your appointment within 30 minutes during business hours.</p>
+                            
+                            <!-- Summary -->
+                            <div class="bg-forest-50 border border-forest-100 rounded-xl p-4 mb-6 flex flex-wrap gap-4 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-4 h-4 text-forest-600"></i>
+                                    <span class="font-medium text-anthracite-800" id="summaryService">—</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-forest-600"></i>
+                                    <span class="font-medium text-anthracite-800" id="summaryDate">—</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-forest-600"></i>
+                                    <span class="font-medium text-anthracite-800" id="summaryTime">—</span>
+                                </div>
+                            </div>
+
+                            <form id="contactForm" class="space-y-4" onsubmit="submitBooking(event)">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-anthracite-800 mb-1.5">First Name *</label>
+                                        <input type="text" id="firstName" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400 transition-all" placeholder="John">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-anthracite-800 mb-1.5">Last Name *</label>
+                                        <input type="text" id="lastName" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400 transition-all" placeholder="Smith">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-anthracite-800 mb-1.5">Phone Number *</label>
+                                    <input type="tel" id="phoneNumber" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400 transition-all" placeholder="(555) 000-0000">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-anthracite-800 mb-1.5">Email Address</label>
+                                    <input type="email" id="emailAddress" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400 transition-all" placeholder="john@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-anthracite-800 mb-1.5">Property Address *</label>
+                                    <input type="text" id="propertyAddress" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400 transition-all" placeholder="123 Main St, Austin, TX 78701">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-anthracite-800 mb-1.5">Additional Notes</label>
+                                    <textarea id="additionalNotes" rows="3" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400 transition-all resize-none" placeholder="Describe the tree(s), location on property, any concerns..."></textarea>
+                                </div>
+                                <div class="flex items-start gap-2 pt-1">
+                                    <input type="checkbox" id="consent" required class="mt-1 w-4 h-4 text-forest-600 border-gray-300 rounded focus:ring-forest-500">
+                                    <label for="consent" class="text-xs text-anthracite-500 leading-relaxed">I agree to be contacted about this estimate. We respect your privacy and will never share your information.</label>
+                                </div>
+                                <div class="mt-6 flex justify-between">
+                                    <button type="button" onclick="goToStep(2)" class="inline-flex items-center gap-2 text-sm font-semibold text-anthracite-600 hover:text-anthracite-800 transition-colors">
+                                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                        Back
+                                    </button>
+                                    <button type="submit" class="inline-flex items-center gap-2 bg-cta hover:bg-cta-hover text-white font-bold px-8 py-3.5 rounded-xl transition-all cta-glow">
+                                        <i data-lucide="check" class="w-5 h-5"></i>
+                                        Confirm Free Estimate
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Success State -->
+                        <div id="bookingSuccess" class="booking-step hidden text-center py-8">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="check-circle-2" class="w-10 h-10 text-green-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-anthracite-900 mb-3">You're All Set!</h3>
+                            <p class="text-anthracite-500 leading-relaxed mb-6 max-w-md mx-auto">
+                                We've received your request. Our team will call you within <strong class="text-anthracite-800">30 minutes</strong> to confirm your free on-site estimate.
+                            </p>
+                            <div class="bg-forest-50 border border-forest-100 rounded-xl p-4 max-w-sm mx-auto mb-8">
+                                <p class="text-sm font-medium text-forest-800">Need immediate help?</p>
+                                <a href="tel:+15551234567" class="text-lg font-bold text-cta hover:text-cta-dark transition-colors">(555) 123-4567</a>
+                            </div>
+                            <a href="#" onclick="resetBooking(); return false;" class="text-sm font-semibold text-forest-700 hover:text-forest-500 transition-colors">← Book Another Estimate</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section id="reviews" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-cta bg-cta-light px-4 py-1.5 rounded-full mb-4">Reviews</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-anthracite-900 tracking-tight mb-4">
+                    What Our Customers Say
+                </h2>
+                <div class="flex items-center justify-center gap-2 mb-2">
+                    <div class="flex gap-0.5">
+                        <i data-lucide="star" class="w-5 h-5 star fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 star fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 star fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 star fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 star fill-current"></i>
+                    </div>
+                    <span class="text-lg font-bold text-anthracite-900">4.9</span>
+                    <span class="text-sm text-anthracite-500">from 180+ reviews</span>
+                </div>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Review 1 -->
+                <div class="bg-anthracite-50 rounded-2xl p-6 lg:p-8 border border-gray-100">
+                    <div class="flex gap-0.5 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                    </div>
+                    <p class="text-anthracite-700 leading-relaxed mb-6">
+                        "Arborist Prime removed a massive oak that was leaning toward our house. The crew was incredibly professional, careful with our landscaping, and left the yard spotless. Fair price too — no hidden fees. Highly recommend!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
+                        <div class="w-10 h-10 bg-forest-200 rounded-full flex items-center justify-center text-sm font-bold text-forest-800">SM</div>
+                        <div>
+                            <div class="text-sm font-bold text-anthracite-900">Sarah Mitchell</div>
+                            <div class="text-xs text-anthracite-400">Austin, TX — Tree Removal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-anthracite-50 rounded-2xl p-6 lg:p-8 border border-gray-100">
+                    <div class="flex gap-0.5 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                    </div>
+                    <p class="text-anthracite-700 leading-relaxed mb-6">
+                        "Called at 7 AM after a storm knocked a tree onto our fence. They were on-site by 9 AM and had everything cleared by noon. Fast, safe, and they even helped us file the insurance claim. Absolute lifesavers."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
+                        <div class="w-10 h-10 bg-cta-light rounded-full flex items-center justify-center text-sm font-bold text-cta-dark">JR</div>
+                        <div>
+                            <div class="text-sm font-bold text-anthracite-900">James Rodriguez</div>
+                            <div class="text-xs text-anthracite-400">Round Rock, TX — Emergency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-anthracite-50 rounded-2xl p-6 lg:p-8 border border-gray-100">
+                    <div class="flex gap-0.5 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+                    </div>
+                    <p class="text-anthracite-700 leading-relaxed mb-6">
+                        "We had 12 trees trimmed on our commercial property. The arborist gave great advice on which limbs to cut for health vs. aesthetics. The place looks amazing now and our insurance company actually complimented the work."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
+                        <div class="w-10 h-10 bg-forest-200 rounded-full flex items-center justify-center text-sm font-bold text-forest-800">KP</div>
+                        <div>
+                            <div class="text-sm font-bold text-anthracite-900">Karen Patterson</div>
+                            <div class="text-xs text-anthracite-400">Cedar Park, TX — Trimming</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review CTA -->
+            <div class="text-center mt-10">
+                <a href="https://google.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:text-forest-500 transition-colors border-b-2 border-forest-200 hover:border-forest-500 pb-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#4285F4"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    See all 180+ reviews on Google
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA BANNER ============ -->
+    <section class="bg-forest-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute -top-20 -left-20 w-80 h-80 bg-white rounded-full"></div>
+            <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-white rounded-full"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 text-center">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+                Don't Wait Until It's an Emergency
+            </h2>
+            <p class="text-lg text-forest-200/80 leading-relaxed mb-8 max-w-2xl mx-auto">
+                Hazardous trees can damage your home, vehicles, or power lines. Get a free professional assessment today and protect what matters most.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+15551234567" class="inline-flex items-center justify-center gap-3 bg-cta hover:bg-cta-hover text-white text-lg font-bold px-8 py-4 rounded-xl transition-all cta-glow">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    (555) 123-4567
+                </a>
+                <a href="#booking" class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/30 text-white text-lg font-semibold px-8 py-4 rounded-xl transition-all">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    Book Free Estimate
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contact" class="bg-anthracite-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                <!-- Company Info -->
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center gap-2.5 mb-5">
+                        <div class="w-10 h-10 bg-forest-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="tree-pine" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="text-lg font-bold text-white tracking-tight block">Arborist Prime</span>
+                            <span class="text-[10px] font-semibold text-white/40 uppercase tracking-widest">LLC</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-white/60 leading-relaxed mb-5">
+                        Professional tree care services for residential and commercial properties. Licensed, bonded, and fully insured.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 bg-white/10 hover:bg-forest-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/10 hover:bg-forest-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/10 hover:bg-forest-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Yelp">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.16 12.594l-4.995 1.433c-.96.276-1.74-.8-1.176-1.63l2.996-4.439c.408-.606 1.272-.624 1.71-.036l1.752 2.358c.438.594.312 1.434-.288 1.714zm-7.852 4.266l1.434-4.995c.276-.96-.804-1.74-1.638-1.176l-4.434 2.996c-.606.408-.624 1.272-.036 1.71l2.354 1.752c.594.438 1.438.312 1.714-.288zM13.5 2.298l-.594 5.19c-.114.996-1.404 1.35-2.04.57l-3.408-4.182c-.456-.564-.276-1.392.366-1.704L11.154.54c.648-.312 1.392.228 1.35 1.05l-.006.708zm-3.798 15.408l-3.48-3.888c-.66-.738-.072-1.878.912-1.818l5.16.312c.99.06 1.428 1.296.684 1.95l-3.282 2.946c-.552.492-1.392.318-1.692-.3l-.302-.204z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white/40 mb-5">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Tree Removal</a></li>
+                        <li><a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Tree Trimming & Pruning</a></li>
+                        <li><a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Stump Grinding</a></li>
+                        <li><a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Emergency Storm Cleanup</a></li>
+                        <li><a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Commercial Tree Care</a></li>
+                        <li><a href="#services" class="text-sm text-white/70 hover:text-white transition-colors">Lot Clearing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service Area -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white/40 mb-5">Service Area</h4>
+                    <ul class="space-y-3">
+                        <li class="text-sm text-white/70">Austin, TX</li>
+                        <li class="text-sm text-white/70">Round Rock, TX</li>
+                        <li class="text-sm text-white/70">Cedar Park, TX</li>
+                        <li class="text-sm text-white/70">Leander, TX</li>
+                        <li class="text-sm text-white/70">Georgetown, TX</li>
+                        <li class="text-sm text-white/70">Pflugerville, TX</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white/40 mb-5">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="tel:+15551234567" class="flex items-center gap-3 text-sm text-white/70 hover:text-cta transition-colors">
+                                <i data-lucide="phone" class="w-4 h-4 shrink-0"></i>
+                                (555) 123-4567
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@arboristprimellc.com" class="flex items-center gap-3 text-sm text-white/70 hover:text-cta transition-colors">
+                                <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                                info@arboristprimellc.com
+                            </a>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-white/70">
+                            <i data-lucide="map-pin" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                            <span>1234 Oak Valley Dr<br>Austin, TX 78701</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-white/70">
+                            <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+                            <span>Mon–Sat: 7AM–6PM<br>Emergency: 24/7</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="mt-12 rounded-xl overflow-hidden border border-white/10 h-64">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d220892.57932679487!2d-97.89363424657927!3d30.307982105788068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b599a0cc032f%3A0x5d9b464bd469d57a!2sAustin%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(0.9) contrast(0.9);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-white/40">© 2025 Arborist Prime LLC. All rights reserved. TX License #TREE-2025-001</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors">Terms of Service</a>
+                    <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ MOBILE STICKY CTA ============ -->
+    <div id="mobileStickyCta" class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 px-4 py-3 lg:hidden translate-y-full transition-transform duration-300">
+        <div class="flex gap-3">
+            <a href="tel:+15551234567" class="flex-1 flex items-center justify-center gap-2 bg-forest-700 hover:bg-forest-800 text-white font-bold py-3 rounded-xl transition-colors">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+                Call Now
+            </a>
+            <a href="#booking" class="flex-1 flex items-center justify-center gap-2 bg-cta hover:bg-cta-hover text-white font-bold py-3 rounded-xl transition-colors cta-glow">
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                Free Quote
+            </a>
+        </div>
+    </div>
+
+    <!-- ============ CHAT WIDGET ============ -->
+    <div class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50">
+        <!-- Chat Window -->
+        <div id="chatWindow" class="chat-window absolute bottom-16 right-0 w-[360px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+            <!-- Chat Header -->
+            <div class="bg-forest-700 px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Arborist Prime</div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                            <span class="text-xs text-forest-200">Online now</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="p-1.5 hover:bg-white/10 rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-white/80"></i>
+                </button>
+            </div>
+
+            <!-- Chat Body -->
+            <div id="chatBody" class="h-72 overflow-y-auto p-5 space-y-4 bg-gray-50">
+                <!-- Bot message -->
+                <div class="flex gap-2.5">
+                    <div class="w-8 h-8 bg-forest-100 rounded-full flex items-center justify-center shrink-0">
+                        <i data-lucide="tree-pine" class="w-4 h-4 text-forest-600"></i>
+                    </div>
+                    <div class="bg-white border border-gray-100 rounded-2xl rounded-tl-md px-4 py-3 max-w-[260px] shadow-sm">
+                        <p class="text-sm text-anthracite-700 leading-relaxed">Hi there! 👋 Need a quick quote for tree removal or trimming? Leave your phone number and we'll text you back within minutes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="p-4 bg-white border-t border-gray-100">
+                <form id="chatForm" onsubmit="submitChat(event)" class="flex gap-2">
+                    <input type="tel" id="chatPhone" required placeholder="Your phone number" class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm font-medium text-anthracite-900 placeholder:text-anthracite-400">
+                    <button type="submit" class="bg-cta hover:bg-cta-hover text-white px-4 py-2.5 rounded-xl transition-colors shrink-0">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+                <p class="text-[10px] text-anthracite-400 mt-2 text-center">By messaging, you agree to receive texts. Msg & data rates may apply.</p>
+            </div>
+        </div>
+
+        <!-- Chat Toggle Button -->
+        <button id="chatToggle" onclick="toggleChat()" class="relative w-14 h-14 bg-cta hover:bg-cta-hover rounded-full flex items-center justify-center shadow-lg transition-all duration-200 cta-glow pulse-ring">
+            <i data-lucide="message-circle" class="w-6 h-6 text-white" id="chatIconOpen"></i>
+            <i data-lucide="x" class="w-6 h-6 text-white hidden" id="chatIconClose"></i>
+            <!-- Unread indicator -->
+            <span id="chatBadge" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">1</span>
+        </button>
+    </div>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => mobileOverlay.style.opacity = '1');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.style.opacity = '0';
+            setTimeout(() => mobileOverlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // ===== STICKY NAV =====
+        const mainNav = document.getElementById('mainNav');
+        const mobileStickyCta = document.getElementById('mobileStickyCta');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 100) {
+                mainNav.classList.add('nav-scrolled');
+            } else {
+                mainNav.classList.remove('nav-scrolled');
+            }
+
+            // Show mobile CTA after scrolling past hero
+            if (scrollY > window.innerHeight * 0.7) {
+                mobileStickyCta.style.transform = 'translateY(0)';
+            } else {
+                mobileStickyCta.style.transform = 'translateY(100%)';
+            }
+
+            lastScroll = scrollY;
+        });
+
+        // ===== BOOKING SYSTEM =====
+        let currentStep = 1;
+        let selectedService = '';
+        let selectedDate = null;
+        let selectedTime = '';
+        let calendarDate = new Date();
+
+        const serviceNames = {
+            removal: 'Tree Removal',
+            trimming: 'Trimming & Pruning',
+            stump: 'Stump Grinding',
+            emergency: 'Emergency / Storm'
+        };
+
+        function goToStep(step) {
+            // Validation
+            if (step === 2 && !selectedService) {
+                document.getElementById('step1Error').classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+            if (step === 3 && (!selectedDate || !selectedTime)) {
+                document.getElementById('step2Error').classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            // Hide all errors
+            document.getElementById('step1Error').classList.add('hidden');
+            document.getElementById('step2Error').classList.add('hidden');
+
+            // Update summary
+            if (step === 3) {
+                document.getElementById('summaryService').textContent = serviceNames[selectedService] || '—';
+                document.getElementById('summaryDate').textContent = selectedDate ? selectedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '—';
+                document.getElementById('summaryTime').textContent = selectedTime || '—';
+            }
+
+            // Hide current, show next
+            document.querySelectorAll('.booking-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`bookingStep${step}`).classList.remove('hidden');
+
+            // Update indicators
+            document.querySelectorAll('.step-ind').forEach(ind => {
+                const s = parseInt(ind.dataset.step);
+                const circle = ind.querySelector('span:first-child');
+                const label = ind.querySelector('span:last-child');
+                if (s <= step) {
+                    circle.className = 'w-7 h-7 rounded-full bg-cta text-white text-xs font-bold flex items-center justify-center';
+                    if (label) label.className = 'text-sm font-medium text-white hidden sm:inline';
+                } else {
+                    circle.className = 'w-7 h-7 rounded-full bg-forest-700 text-forest-300 text-xs font-bold flex items-center justify-center';
+                    if (label) label.className = 'text-sm font-medium text-forest-300 hidden sm:inline';
+                }
+            });
+
+            currentStep = step;
+
+            // Render calendar if step 2
+            if (step === 2) renderCalendar();
+
+            // Scroll to booking section
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Service selection
+        document.querySelectorAll('input[name="service"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                selectedService = e.target.value;
+                document.getElementById('step1Error').classList.add('hidden');
+            });
+        });
+
+        // Calendar
+        function renderCalendar() {
+            const year = calendarDate.getFullYear();
+            const month = calendarDate.getMonth();
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            document.getElementById('calendarMonth').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let html = '';
+            // Empty cells for days before first
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div class="calendar-day w-full aspect-square"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const isPast = date < today;
+                const isSunday = date.getDay() === 0;
+                const isDisabled = isPast || isSunday;
+                const isToday = date.getTime() === today.getTime();
+                const isSelected = selectedDate && date.getTime() === selectedDate.getTime();
+
+                let classes = 'calendar-day w-full aspect-square rounded-lg flex items-center justify-center text-sm font-medium cursor-pointer';
+                if (isDisabled) classes += ' disabled text-anthracite-300';
+                else if (isSelected) classes += ' selected';
+                else if (isToday) classes += ' today text-forest-700 font-bold';
+                else classes += ' text-anthracite-700 hover:bg-forest-100';
+
+                html += `<div class="${classes}" ${!isDisabled ? `onclick="selectDate(${year}, ${month}, ${day})"` : ''}>${day}</div>`;
+            }
+
+            document.getElementById('calendarDays').innerHTML = html;
+        }
+
+        function changeMonth(delta) {
+            calendarDate.setMonth(calendarDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function selectDate(year, month, day) {
+            selectedDate = new Date(year, month, day);
+            document.getElementById('step2Error').classList.add('hidden');
+            renderCalendar();
+        }
+
+        function selectTime(el, time) {
+            if (el.classList.contains('disabled')) return;
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedTime = time;
+            document.getElementById('step2Error').classList.add('hidden');
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            // Hide form, show success
+            document.querySelectorAll('.booking-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('bookingSuccess').classList.remove('hidden');
+            document.getElementById('stepIndicators').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function resetBooking() {
+            currentStep = 1;
+            selectedService = '';
+            selectedDate = null;
+            selectedTime = '';
+            calendarDate = new Date();
+            document.querySelectorAll('input[name="service"]').forEach(r => r.checked = false);
+            document.getElementById('contactForm').reset();
+            document.querySelectorAll('.booking-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('bookingStep1').classList.remove('hidden');
+            document.getElementById('stepIndicators').classList.remove('hidden');
+            
+            // Reset indicators
+            document.querySelectorAll('.step-ind').forEach(ind => {
+                const s = parseInt(ind.dataset.step);
+                const circle = ind.querySelector('span:first-child');
+                const label = ind.querySelector('span:last-child');
+                if (s === 1) {
+                    circle.className = 'w-7 h-7 rounded-full bg-cta text-white text-xs font-bold flex items-center justify-center';
+                    if (label) label.className = 'text-sm font-medium text-white hidden sm:inline';
+                } else {
+                    circle.className = 'w-7 h-7 rounded-full bg-forest-700 text-forest-300 text-xs font-bold flex items-center justify-center';
+                    if (label) label.className = 'text-sm font-medium text-forest-300 hidden sm:inline';
+                }
+            });
+        }
+
+        // ===== CHAT WIDGET =====
+        let chatOpen = false;
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            const chatWindow = document.getElementById('chatWindow');
+            const iconOpen = document.getElementById('chatIconOpen');
+            const iconClose = document.getElementById('chatIconClose');
+            const badge = document.getElementById('chatBadge');
+            const toggle = document.getElementById('chatToggle');
+
+            if (chatOpen) {
+                chatWindow.classList.add('active');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                badge.classList.add('hidden');
+                toggle.classList.remove('pulse-ring');
+            } else {
+                chatWindow.classList.remove('active');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        function submitChat(e) {
+            e.preventDefault();
+            const phone = document.getElementById('chatPhone').value;
+            const chatBody = document.getElementById('chatBody');
+
+            // User message
+            chatBody.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-forest-700 text-white rounded-2xl rounded-tr-md px-4 py-3 max-w-[260px]">
+                        <p class="text-sm">${phone}</p>
+                    </div>
+                </div>
+            `;
+
+            // Bot response
+            setTimeout(() => {
+                chatBody.innerHTML += `
+                    <div class="flex gap-2.5">
+                        <div class="w-8 h-8 bg-forest-100 rounded-full flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4 text-forest-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+                        </div>
+                        <div class="bg-white border border-gray-100 rounded-2xl rounded-tl-md px-4 py-3 max-w-[260px] shadow-sm">
+                            <p class="text-sm text-anthracite-700 leading-relaxed">Thanks! 🎉 Our team will text you within a few minutes. If this is an emergency, please call us directly at <strong>(555) 123-4567</strong>.</p>
+                        </div>
+                    </div>
+                `;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+
+            document.getElementById('chatPhone').value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Show chat badge after 5 seconds
+        setTimeout(() => {
+            if (!chatOpen) {
+                document.getElementById('chatBadge').classList.remove('hidden');
+            }
+        }, 5000);
+
+        // ===== PHONE NUMBER FORMATTING =====
+        document.getElementById('phoneNumber').addEventListener('input', function(e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+        });
+
+        document.getElementById('chatPhone').addEventListener('input', function(e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+        });
+
+        // Initial render
+        renderCalendar();
+    </script>
+</body>
+</html>
